@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 241, 245, 249;
+  --background-rgb: 7, 11, 20;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background-color: rgb(var(--background-rgb));
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide scrollbar for clean horizontal scrolls */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet Container Overrides */
+.leaflet-container {
+  background-color: #070B14 !important;
+  font-family: inherit !important;
+}
+
+/* Dark Mode Filter for Standard OpenStreetMap Tiles - Never requires API key or token */
+.osm-dark-tiles .leaflet-tile {
+  filter: brightness(0.68) invert(1) contrast(1.65) hue-rotate(205deg) saturate(0.32);
+}
+
+/* Custom Marker Anchors */
+.custom-leaflet-marker,
+.custom-leaflet-user,
+.custom-business-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Dark mode attribution */
+.leaflet-control-attribution {
+  background: rgba(7, 11, 20, 0.75) !important;
+  color: #64748B !important;
+  font-size: 9px !important;
+  backdrop-filter: blur(4px);
+  border-radius: 8px 0 0 0;
+  padding: 2px 6px !important;
+}
+.leaflet-control-attribution a {
+  color: #94A3B8 !important;
+}
+
